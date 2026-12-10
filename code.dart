@@ -39,9 +39,9 @@ class MyBascket {
       _items[id] = item;
       return;
     }
-    
+
     _items[id] = .new(
-      id: id, 
+      id: id,
       somethins: item.somethins + _items[id]!.somethins
     );
   }
