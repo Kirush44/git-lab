@@ -1,4 +1,1 @@
-пїЅпїЅпїЅпїЅпїЅпїЅ
-РєРѕРјР°РЅРґРѕС‡РєРё
-Get-ChildItem .git -Force
-Get-Content .git/HEAD
+Тестим тестим
