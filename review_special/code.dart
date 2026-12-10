@@ -58,10 +58,10 @@ final class MyItem {
 
 /// Шаблон карзины
 /// [items] - список, для удобства поиска, удаления и тп
-/// 
+///
 /// [revision] - гарантированный способ выявить обновление для случаев:
 /// buildWhen: (oldBascket, newBascket) => [oldBascket.revision] != [newBascket.revision]
-/// 
+///
 /// само число revision не несет четкой информации
 class MyBascket {
   MyBascket({
@@ -103,14 +103,14 @@ class MyBascket {
       _revision++;
       return;
     }
-    
+
     _ifItemExist(item);
   }
 
   /// Пример сценария, если добавляем в корзину item, который уже был создан
   void _ifItemExist(MyItem item) {
     _items[item.id] = .new(
-      id: item.id, 
+      id: item.id,
       somethins: item.somethins + _items[item.id]!.somethins
     );
   }
@@ -133,7 +133,7 @@ class MyBascket {
 
 }
 
-/// Пример работы 
+/// Пример работы
 void main() {
   final json = {
     MyItem.keyId: 1,
@@ -144,7 +144,7 @@ void main() {
     items: [
       .fromJSON(json),
       .new(
-        id: 2, 
+        id: 2,
         somethins: 25
       )
     ]
@@ -152,7 +152,7 @@ void main() {
 
   basket.addItem(
     .new(
-      id: 2, 
+      id: 2,
       somethins: 10
     )
   );
