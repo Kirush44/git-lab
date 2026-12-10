@@ -1,5 +1,26 @@
 весь терминал
-
+S C:\Users\shahz\develop\ninemice\hse> Set-Content README.md 'Моя лаба"
+>> hi 
+>>  
+>> Get-ChildItem .git -Force
+>> fgf'lf[;g'f'
+Set-Content : Не удается найти позиционный параметр, принимающий аргумент "lf[".
+строка:1 знак:1
++ Set-Content README.md 'Моя лаба"
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidArgument: (:) [Set-Content], ParameterBindingException
+    + FullyQualifiedErrorId : PositionalParameterNotFound,Microsoft.PowerShell.Commands.SetContent 
+   Command
+ 
+gf : Имя "gf" не распознано как имя командлета, функции, файла сценария или выполняемой программы. 
+Проверьте правильность написания имени, а также наличие и правильность пути, после чего повторите п
+опытку.
+строка:5 знак:9
++ fgf'lf[;g'f'
++         ~~~~
+    + CategoryInfo          : ObjectNotFound: (gf:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
 PS C:\Users\shahz\develop\ninemice\hse> cd git-lab               
 PS C:\Users\shahz\develop\ninemice\hse\git-lab> Set-Content README.md "чекаем"           
 PS C:\Users\shahz\develop\ninemice\hse\git-lab> Get-ChildItem .git -Force
@@ -184,8 +205,97 @@ PS C:\Users\shahz\develop\ninemice\hse\git-lab> git ls-tree HEAD
 100644 blob 752039a2d1135aa7af9686ff0c742a698fa29ed0    README.md
 100644 blob 739af8873e9446df46aeef7d087b77aaae0ff4e9    file1.txt
 100644 blob dc9e679700c631d058b6228779c9770a693fa029    file2.txt
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git cat-file -p "HEAD^{tree}"
+100644 blob 1a65b0b36c77ccfb314aa89913d2e8d48cad8388    .gitignore
+100644 blob 752039a2d1135aa7af9686ff0c742a698fa29ed0    README.md
+100644 blob 739af8873e9446df46aeef7d087b77aaae0ff4e9    file1.txt
+100644 blob dc9e679700c631d058b6228779c9770a693fa029    file2.txt
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> $blob = (git rev-parse "HEAD:README.md").Trim()
 PS C:\Users\shahz\develop\ninemice\hse\git-lab> (git rev-parse "HEAD:README.md").Trim()         
 752039a2d1135aa7af9686ff0c742a698fa29ed0
 PS C:\Users\shahz\develop\ninemice\hse\git-lab> git cat-file -t 752039a2d1135aa7af9686ff0c742a698fa29ed0
 blob
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git cat-file -p 752039a2d1135aa7af9686ff0c742a698fa29ed0
+������ ������
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git ls-tree HEAD
+100644 blob 1a65b0b36c77ccfb314aa89913d2e8d48cad8388    .gitignore
+100644 blob 752039a2d1135aa7af9686ff0c742a698fa29ed0    README.md
+100644 blob 739af8873e9446df46aeef7d087b77aaae0ff4e9    file1.txt
+100644 blob dc9e679700c631d058b6228779c9770a693fa029    file2.txt
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git add .
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git ls-tree HEAD
+100644 blob 1a65b0b36c77ccfb314aa89913d2e8d48cad8388    .gitignore
+100644 blob 752039a2d1135aa7af9686ff0c742a698fa29ed0    README.md
+100644 blob 739af8873e9446df46aeef7d087b77aaae0ff4e9    file1.txt
+100644 blob dc9e679700c631d058b6228779c9770a693fa029    file2.txt
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git hash-object -w README.md
+18910c4967ea8a7b9672e09b2a090b112b5b0a0d
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git switch -c feature/merge-demo
+Switched to a new branch 'feature/merge-demo'
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> Set-Content merge-feature.txt "chtoto"                
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git add .
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git commit -m "merge | 16:58"    
+[feature/merge-demo bbb890d] merge | 16:58
+ 2 files changed, 192 insertions(+), 1 deletion(-)
+ create mode 100644 merge-feature.txt
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git switch main
+Switched to branch 'main'
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> Set-Content main-note.txt "хозяин ветка"   
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git add .
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git commit -m "опять мэйн"        
+[main 01b8d3d] опять мэйн
+ 1 file changed, 1 insertion(+)
+ create mode 100644 main-note.txt
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git merge --no-ff feature/merge-demo -m "mergim"            
+Merge made by the 'ort' strategy.
+ README.md         | 192 +++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ merge-feature.txt |   1 +
+ 2 files changed, 192 insertions(+), 1 deletion(-)
+ create mode 100644 merge-feature.txt
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git switch -c feature/squash     
+Switched to a new branch 'feature/squash'
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> Set-Content squash1.txt "пример"              
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git add .
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git commit -m "новое | 17:00"          
+[feature/squash 987b631] новое | 17:00
+ 1 file changed, 1 insertion(+)
+ create mode 100644 squash1.txt
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> Set-Content squash2.txt "текст"                
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git add .
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git commit -m "Новый текст новой ветки | 17:01"
+[feature/squash a591b97] Новый текст новой ветки | 17:01
+ 1 file changed, 1 insertion(+)
+ create mode 100644 squash2.txt
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git switch main
+Switched to branch 'main'
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git merge --squash feature/squash-demo
+merge: feature/squash-demo - not something we can merge
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git merge --squash feature/squash     
+Updating b62f6fb..a591b97
+Fast-forward
+Squash commit -- not updating HEAD
+ squash1.txt | 1 +
+ squash2.txt | 1 +
+ 2 files changed, 2 insertions(+)
+ create mode 100644 squash1.txt
+ create mode 100644 squash2.txt
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git commit -m "merger again"        
+[main 4adafe4] merger again
+ 2 files changed, 2 insertions(+)
+ create mode 100644 squash1.txt
+ create mode 100644 squash2.txt
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git log --graph --oneline --decorate --all
+* 4adafe4 (HEAD -> main) merger again
+| * a591b97 (feature/squash) Новый текст новой ветки | 17:01
+| * 987b631 новое | 17:00
+|/  
+*   b62f6fb mergim
+|\  
+| * bbb890d (feature/merge-demo) merge | 16:58
+* | 01b8d3d опять мэйн
+|/  
+* 1808759 Глобальный апдейт | 16:43
+* b7effe1 Небольшие изменения (+14750 -238002) | 16:42
+* 3c781d7 вроде первый коммит или нет | 16:41
+* b83136c добоавили неаккуратно секретное | 16:34
 PS C:\Users\shahz\develop\ninemice\hse\git-lab> 
