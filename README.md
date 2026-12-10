@@ -1,5 +1,5 @@
 весь терминал
-S C:\Users\shahz\develop\ninemice\hse> Set-Content README.md 'Моя лаба"
+PS C:\Users\shahz\develop\ninemice\hse> Set-Content README.md 'Моя лаба"
 >> hi 
 >>  
 >> Get-ChildItem .git -Force
@@ -298,4 +298,171 @@ PS C:\Users\shahz\develop\ninemice\hse\git-lab> git log --graph --oneline --deco
 * b7effe1 Небольшие изменения (+14750 -238002) | 16:42
 * 3c781d7 вроде первый коммит или нет | 16:41
 * b83136c добоавили неаккуратно секретное | 16:34
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git remote add origin https://github.com/Kirush44/git-lab.git
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git remote -v
+origin  https://github.com/Kirush44/git-lab.git (fetch)
+origin  https://github.com/Kirush44/git-lab.git (push)
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git push -u origin main
+Enumerating objects: 28, done.
+Counting objects: 100% (28/28), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (18/18), done.
+Writing objects: 100% (28/28), 3.92 KiB | 573.00 KiB/s, done.
+Total 28 (delta 6), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (6/6), done.
+To https://github.com/Kirush44/git-lab.git
+ * [new branch]      main -> main
+branch 'main' set up to track 'origin/main'.
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> cd ..
+PS C:\Users\shahz\develop\ninemice\hse> git clone https://github.com/Kirush44/git-lab.git git-lab-copy                                   
+Cloning into 'git-lab-copy'...
+remote: Enumerating objects: 28, done.
+remote: Counting objects: 100% (28/28), done.
+remote: Compressing objects: 100% (12/12), done.
+remote: Total 28 (delta 6), reused 28 (delta 6), pack-reused 0 (from 0)
+Receiving objects: 100% (28/28), done.
+Resolving deltas: 100% (6/6), done.
+PS C:\Users\shahz\develop\ninemice\hse> cd git-lab
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> Set-Content first-copy.txt "Uniq comit dlya originalnoi papki"
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git add .
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git commit -m "how dilite gihub fmor ineret"  
+[main 723a046] how dilite gihub fmor ineret
+ 2 files changed, 112 insertions(+), 1 deletion(-)
+ create mode 100644 first-copy.txt
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git push
+Enumerating objects: 6, done.
+Counting objects: 100% (6/6), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (3/3), done.
+Writing objects: 100% (4/4), 1.86 KiB | 1.86 MiB/s, done.
+Total 4 (delta 2), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (2/2), completed with 2 local objects.
+To https://github.com/Kirush44/git-lab.git
+   4adafe4..723a046  main -> main
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> cd ..\git-lab-copy
+PS C:\Users\shahz\develop\ninemice\hse\git-lab-copy> git fetch origin
+remote: Enumerating objects: 6, done.
+remote: Counting objects: 100% (6/6), done.
+remote: Compressing objects: 100% (1/1), done.
+remote: Total 4 (delta 2), reused 4 (delta 2), pack-reused 0 (from 0)
+Unpacking objects: 100% (4/4), 1.84 KiB | 171.00 KiB/s, done.
+From https://github.com/Kirush44/git-lab
+   4adafe4..723a046  main       -> origin/main
+PS C:\Users\shahz\develop\ninemice\hse\git-lab-copy> git status -sb
+## main...origin/main [behind 1]
+PS C:\Users\shahz\develop\ninemice\hse\git-lab-copy> git log --oneline main..origin/main
+723a046 (origin/main, origin/HEAD) how dilite gihub fmor ineret
+PS C:\Users\shahz\develop\ninemice\hse\git-lab-copy> git pull --ff-only
+Updating 4adafe4..723a046
+Fast-forward
+ README.md      | 112 ++++++++++++++++++++++++++++++++++++++++++++++++++++++++-
+ first-copy.txt |   1 +
+ 2 files changed, 112 insertions(+), 1 deletion(-)
+ create mode 100644 first-copy.txt
+PS C:\Users\shahz\develop\ninemice\hse\git-lab-copy> git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+PS C:\Users\shahz\develop\ninemice\hse\git-lab-copy> mkdir .github
+
+
+    Каталог: C:\Users\shahz\develop\ninemice\hse\git-lab-copy
+
+
+Mode                 LastWriteTime         Length Name                                                                                     
+----                 -------------         ------ ----                                                                                     
+d-----        10.12.2026     17:16                .github                                                                                  
+
+
+PS C:\Users\shahz\develop\ninemice\hse\git-lab-copy> .github/pull_request_template.md
+.github/pull_request_template.md : Имя ".github/pull_request_template.md" не распознано как имя командлета, функции, файла сценария или вып
+олняемой программы. Проверьте правильность написания имени, а также наличие и правильность пути, после чего повторите попытку.
+строка:1 знак:1
++ .github/pull_request_template.md
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (.github/pull_request_template.md:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+PS C:\Users\shahz\develop\ninemice\hse\git-lab-copy> ../git-lab
+../git-lab : Имя "../git-lab" не распознано как имя командлета, функции, файла сценария или выполняемой программы. Проверьте правильность н
+аписания имени, а также наличие и правильность пути, после чего повторите попытку.
+строка:1 знак:1
++ ../git-lab
++ ~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (../git-lab:String) [], CommandNotFoundException
+    + FullyQualifiedErrorId : CommandNotFoundException
+ 
+PS C:\Users\shahz\develop\ninemice\hse\git-lab-copy> cd ../git-lab
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> cd ..
+PS C:\Users\shahz\develop\ninemice\hse> mkdir .github\workflows
+
+
+    Каталог: C:\Users\shahz\develop\ninemice\hse\.github
+
+
+Mode                 LastWriteTime         Length Name                                                                                     
+----                 -------------         ------ ----                                                                                     
+d-----        10.12.2026     17:27                workflows                                                                                
+
+
+PS C:\Users\shahz\develop\ninemice\hse> git add .      
+fatal: detected dubious ownership in repository at 'C:/'
+'C:/' is owned by:
+        NT SERVICE/TrustedInstaller (S-1-5-80-956008885-3418522649-1831038044-1853292631-2271478464)
+but the current user is:
+        MACAN/shahz (S-1-5-21-708259453-3131353536-2742743452-1003)
+To add an exception for this directory, call:
+
+        git config --global --add safe.directory C:/
+PS C:\Users\shahz\develop\ninemice\hse> cd git-lab
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git add .
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git commit "some | 17:29"
+error: pathspec 'some | 17:29' did not match any file(s) known to git
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git commit -m "some | 17:29"
+[main 47c7954] some | 17:29
+ 2 files changed, 35 insertions(+)
+ create mode 100644 .github/pull_request_template.md
+ create mode 100644 .github/workflows/ci.yml
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git push
+Enumerating objects: 7, done.
+Counting objects: 100% (7/7), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (5/5), done.
+Writing objects: 100% (6/6), 729 bytes | 729.00 KiB/s, done.
+Total 6 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+To https://github.com/Kirush44/git-lab.git
+   723a046..47c7954  main -> main
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git switch -c test/pr-template
+Switched to a new branch 'test/pr-template'
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> Set-Content test.txt "Тестим"                       
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git add .
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git commit -m "Тестинг | 17:31"           
+[test/pr-template 9cf74b8] Тестинг | 17:31
+ 1 file changed, 1 insertion(+)
+ create mode 100644 test.txt
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git push -u origin test/pr-template
+Enumerating objects: 4, done.
+Counting objects: 100% (4/4), done.
+Delta compression using up to 16 threads
+Compressing objects: 100% (2/2), done.
+Writing objects: 100% (3/3), 298 bytes | 298.00 KiB/s, done.
+Total 3 (delta 1), reused 0 (delta 0), pack-reused 0 (from 0)
+remote: Resolving deltas: 100% (1/1), completed with 1 local object.
+remote: 
+remote: Create a pull request for 'test/pr-template' on GitHub by visiting:
+remote:      https://github.com/Kirush44/git-lab/pull/new/test/pr-template
+remote: 
+To https://github.com/Kirush44/git-lab.git
+ * [new branch]      test/pr-template -> test/pr-template
+branch 'test/pr-template' set up to track 'origin/test/pr-template'.
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git switch main
+Switched to branch 'main'
+Your branch is up to date with 'origin/main'.
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git pull --ff-only
+Already up to date.
 PS C:\Users\shahz\develop\ninemice\hse\git-lab> 
+PS C:\Users\shahz\develop\ninemice\hse\git-lab> git switch -c feature/issue-1
+Switched to a new branch 'feature/issue-1'
+PS C:\Users\shahz\develop\ninemice\hse\git-lab>    
