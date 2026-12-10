@@ -1,5 +1,5 @@
 # Проект
-Файлы поделены на 
+Файлы поделены на
 * github
 * outdated
 * review_special
